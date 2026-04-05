@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Global Maritime Legal Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#111111;
+  --ink-mid:#444444;
+  --ink-light:#888888;
+  --rule:#d8d4cc;
+  --bg:#ffffff;
+  --bg-off:#f6f4f0;
+  --navy:#0c2340;
+  --navy2:#1a3a5c;
+  --gold:#9b814a;
+  --gold-lt:#c9a96e;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:64px;
+  background:rgba(255,255,255,0.96);
+  border-bottom:1px solid var(--rule);
+  backdrop-filter:blur(8px);
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:15px;font-weight:400;color:var(--navy);text-decoration:none;letter-spacing:.01em;line-height:1.25;}
+.nav-logo span{display:block;font-size:10px;font-family:'Raleway',sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2.2rem;}
+.nav-links a{text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-mid);transition:color .2s;}
+.nav-links a:hover{color:var(--navy);}
+.nav-cta{padding:.55rem 1.5rem;border:1.5px solid var(--navy);color:var(--navy)!important;transition:background .2s,color .2s!important;}
+.nav-cta:hover{background:var(--navy);color:#fff!important;}
+
+/* HERO */
+.hero{margin-top:64px;position:relative;height:80vh;min-height:520px;background:#0c2340;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#081929 0%,#0c2340 45%,#193f65 100%);}
+.hero-bg::before{content:'';position:absolute;top:0;bottom:0;left:40%;width:1px;background:rgba(255,255,255,0.05);}
+.hero-bg::after{content:'';position:absolute;top:0;bottom:0;left:65%;width:1px;background:rgba(255,255,255,0.04);}
+.hero-content{position:relative;z-index:2;padding:0 5% 7%;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1.4rem;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.15;color:#fff;margin-bottom:1.5rem;max-width:780px;}
+.hero-h1 em{font-style:italic;color:rgba(255,255,255,0.65);}
+.hero-desc{font-size:15px;font-weight:300;color:rgba(255,255,255,0.5);max-width:580px;line-height:1.9;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.btn-ghost{padding:.7rem 2rem;border:1px solid rgba(255,255,255,0.4);color:rgba(255,255,255,0.85);text-decoration:none;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:border-color .2s,color .2s;}
+.btn-ghost:hover{border-color:#fff;color:#fff;}
+.btn-solid{padding:.7rem 2rem;background:var(--gold);color:#fff;text-decoration:none;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:background .2s;}
+.btn-solid:hover{background:var(--gold-lt);}
+
+/* JUMP LINKS */
+.jumps{border-bottom:1px solid var(--rule);padding:0 5%;display:flex;overflow-x:auto;background:#fff;}
+.jumps a{display:block;padding:1.1rem 0;margin-right:2.5rem;font-size:12.5px;font-weight:500;letter-spacing:.06em;color:var(--ink-mid);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;}
+.jumps a:hover{color:var(--navy);border-bottom-color:var(--navy);}
+
+/* INTRO */
+.intro{padding:6rem 5% 4rem;display:grid;grid-template-columns:1fr 1fr;gap:10%;}
+.intro-left p{font-size:15.5px;font-weight:300;color:var(--ink-mid);line-height:1.95;margin-bottom:1.4rem;}
+.intro-right{border-left:1px solid var(--rule);padding-left:10%;display:flex;flex-direction:column;justify-content:center;}
+.pull-quote{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,2vw,1.7rem);font-weight:400;font-style:italic;line-height:1.55;color:var(--navy);margin-bottom:1rem;}
+.pull-quote::before{content:'\201C';}
+.pull-quote::after{content:'\201D';}
+.pull-attr{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+
+/* SECTION COMMONS */
+.sec-hd{padding:5rem 5% 0;}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;color:var(--navy);line-height:1.2;margin-bottom:.8rem;}
+.sec-h2 em{font-style:italic;}
+.sec-rule{width:48px;height:1.5px;background:var(--gold);margin-top:1.2rem;}
+
+/* SERVICES GRID */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin:3rem 5% 0;border:1px solid var(--rule);}
+.svc-card{background:#fff;text-decoration:none;display:block;position:relative;overflow:hidden;}
+.svc-img-slot{width:100%;aspect-ratio:4/3;background:var(--navy);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .5s ease;}
+.svc-card:hover .svc-img-slot{transform:scale(1.04);}
+.svc-img-slot svg{opacity:.13;width:52%;position:absolute;}
+.svc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,22,42,.85) 0%,transparent 55%);z-index:1;}
+.svc-body{padding:1.5rem 1.75rem;border-top:1px solid var(--rule);}
+.svc-body h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--navy);margin-bottom:.5rem;}
+.svc-learn{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:5px;transition:gap .2s;}
+.svc-learn::after{content:'→';}
+.svc-card:hover .svc-learn{gap:9px;}
+
+/* AWARDS */
+.awards{background:var(--navy);padding:6rem 5%;margin-top:5rem;}
+.awards .sec-tag{color:var(--gold-lt);}
+.awards .sec-h2{color:#fff;}
+.awards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem;}
+.award-item{border-top:1px solid rgba(255,255,255,0.15);padding-top:1.5rem;}
+.award-src{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.9rem;}
+.award-q{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,0.78);line-height:1.7;}
+
+
+.view-all{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:2px;transition:color .2s,border-color .2s;}
+.view-all:hover{color:var(--gold);border-color:var(--gold);}
+
+/* INSIGHTS */
+.insights{background:var(--bg-off);padding:5rem 5%;}
+.insights-hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;}
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.ins-card{background:#fff;text-decoration:none;display:block;transition:box-shadow .25s;}
+.ins-card:hover{box-shadow:0 6px 28px rgba(0,0,0,0.08);}
+.ins-img{aspect-ratio:16/9;width:100%;background:var(--navy);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ins-img svg{opacity:.11;width:40%;}
+.ins-tag{font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);padding:1.2rem 1.4rem .4rem;}
+.ins-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:400;color:var(--navy);line-height:1.45;padding:0 1.4rem 1rem;}
+.ins-link{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:0 1.4rem 1.4rem;display:block;}
+
+/* SUBSCRIBE */
+.subscribe{background:var(--navy2);padding:4rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.subscribe h3{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2vw,1.55rem);font-weight:400;color:#fff;max-width:500px;line-height:1.45;}
+.sub-form{display:flex;gap:.75rem;flex-wrap:wrap;}
+.sub-form input{padding:.7rem 1.2rem;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#fff;font-family:'Raleway',sans-serif;font-size:13.5px;min-width:240px;outline:none;transition:border-color .2s;}
+.sub-form input::placeholder{color:rgba(255,255,255,0.38);}
+.sub-form input:focus{border-color:rgba(255,255,255,0.7);}
+.sub-form button{padding:.7rem 1.8rem;background:var(--gold);border:none;cursor:pointer;color:#fff;font-family:'Raleway',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background .2s;}
+.sub-form button:hover{background:var(--gold-lt);}
+
+/* CONTACT */
+.contact-wrap{padding:6rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start;}
+.ci .sec-h2{margin-bottom:1rem;}
+.ci p{font-size:15px;font-weight:300;color:var(--ink-mid);line-height:1.9;margin-bottom:2.5rem;}
+.ci-details{display:flex;flex-direction:column;gap:1.5rem;}
+.ci-label{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.ci-val{font-size:14px;color:var(--ink);}
+.cf h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--navy);margin-bottom:2rem;}
+.fg{margin-bottom:1.2rem;}
+.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.4rem;}
+.fg input,.fg select,.fg textarea{width:100%;padding:.7rem 1rem;border:1px solid var(--rule);background:var(--bg-off);font-family:'Raleway',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s,background .2s;}
+.fg input:focus,.fg textarea:focus{border-color:var(--navy);background:#fff;}
+.fg select{appearance:none;cursor:pointer;}
+.fg textarea{resize:vertical;min-height:110px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-sub{width:100%;padding:.85rem;background:var(--navy);border:none;cursor:pointer;font-family:'Raleway',sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:.5rem;transition:background .2s;}
+.btn-sub:hover{background:var(--navy2);}
+
+/* FOOTER */
+footer{background:#080f18;padding:4rem 5% 2.5rem;}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:5rem;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:3rem;margin-bottom:2rem;}
+.fb-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:400;color:rgba(255,255,255,0.75);margin-bottom:.8rem;}
+.fb p{font-size:13px;color:rgba(255,255,255,0.33);line-height:1.8;max-width:220px;}
+.fc h5{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1.2rem;}
+.fc a{display:block;font-size:13px;color:rgba(255,255,255,0.36);text-decoration:none;margin-bottom:.6rem;transition:color .2s;}
+.fc a:hover{color:rgba(255,255,255,0.72);}
+.fb-btm{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:rgba(255,255,255,0.24);flex-wrap:wrap;gap:.8rem;}
+.fb-btm a{color:rgba(255,255,255,0.24);text-decoration:none;}
+.fb-btm a:hover{color:rgba(255,255,255,0.5);}
+.fb-legal{display:flex;gap:1.5rem;flex-wrap:wrap;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .awards-grid{grid-template-columns:1fr 1fr;}
+  .ft{grid-template-columns:1fr 1fr;gap:3rem;}
+}
+@media(max-width:768px){
+  .intro{grid-template-columns:1fr;}
+  .intro-right{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:2.5rem;margin-top:2rem;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .awards-grid{grid-template-columns:1fr;}
+  .insights-grid{grid-template-columns:1fr;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .subscribe{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:500px){
+  .services-grid{grid-template-columns:1fr;}
+  .fg-row{grid-template-columns:1fr;}
+  .ft{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="nav-logo" href="#">
+    Global Maritime Legal Solutions
+    <span>International Maritime Law</span>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#insights">Insights</a>
+    <a href="#contact">Offices</a>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Maritime · Trade · Offshore</p>
+    <h1 class="hero-h1">Market-leading legal services for the <em>global maritime sector</em></h1>
+    <p class="hero-desc">Comprehensive legal support for shipowners, insurers, banks, traders, and offshore operators — wherever they operate across international waters.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-ghost">Our Services</a>
+      <a href="#contact" class="btn-solid">Request a Consultation</a>
+    </div>
+  </div>
+</div>
+
+<!-- JUMP LINKS -->
+<div class="jumps">
+  <a href="#services">Our Services</a>
+  <a href="#insights">Latest Insights</a>
+  <a href="#contact">Contact Us</a>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="intro-left">
+    <p>We understand that our clients need practical legal solutions that help them navigate complex and fast-changing markets. Our maritime practice provides comprehensive support to shipowners, shipyards, finance banks, marine insurers, P&I clubs, energy companies, offshore operators, and commodity traders worldwide.</p>
+    <p>With specialist lawyers advising across all major global shipping hubs, we deliver seamless, joined-up advice wherever our clients operate. We handle any shipping or trade-related issue, no matter the scale or complexity — from major marine incidents to financing structures, cargo claims, sale and purchase disputes, and regulatory compliance.</p>
+    <p>We collaborate closely with clients, drawing on deep sector expertise to deliver solutions that are commercially sharp and sector-specific. Clients choose us for our depth of experience, international reach, and ability to deliver clear, actionable guidance.</p>
+  </div>
+  <div class="intro-right">
+    <p class="pull-quote">The maritime team is by far one of the most complete we have worked with — quick to understand complexity and bring the required level of sophistication to every matter.</p>
+    <p class="pull-attr">Client feedback · Legal 500</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services">
+  <div class="sec-hd">
+    <p class="sec-tag">What We Do</p>
+    <h2 class="sec-h2">Our <em>Services</em></h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="services-grid">
+
+    <a class="svc-card" href="#contact">
+      <div class="svc-img-slot">
+        <div class="svc-overlay"></div>
+        <svg viewBox="0 0 200 160" fill="none"><rect x="20" y="80" width="160" height="30" rx="3" stroke="white" stroke-width="3"/><path d="M50 80V58L100 28L150 58V80" stroke="white" stroke-width="3"/><path d="M20 110L10 145H190L180 110" stroke="white" stroke-width="2"/><line x1="100" y1="28" x2="100" y2="12" stroke="white" stroke-width="2"/></svg>
+      </div>
+      <div class="svc-body">
+        <h3>Maritime Dispute Resolution</h3>
+        <span class="svc-learn">Find out more</span>
+      </div>
+    </a>
+
+    <a class="svc-card" href="#contact">
+      <div class="svc-img-slot">
+        <div class="svc-overlay"></div>
+        <svg viewBox="0 0 200 160" fill="none"><rect x="45" y="18" width="110" height="140" rx="4" stroke="white" stroke-width="2.5"/><line x1="65" y1="50" x2="135" y2="50" stroke="white" stroke-width="2"/><line x1="65" y1="70" x2="135" y2="70" stroke="white" stroke-width="2"/><line x1="65" y1="90" x2="110" y2="90" stroke="white" stroke-width="2"/><line x1="65" y1="110" x2="120" y2="110" stroke="white" stroke-width="2"/></svg>
+      </div>
+      <div class="svc-body">
+        <h3>Contract Drafting &amp; Review</h3>
+        <span class="svc-learn">Find out more</span>
+      </div>
+    </a>
+
+    <a class="svc-card" href="#contact">
+      <div class="svc-img-slot">
+        <div class="svc-overlay"></div>
+        <svg viewBox="0 0 200 160" fill="none"><path d="M100 18L178 52V100C178 132 145 152 100 165C55 152 22 132 22 100V52L100 18Z" stroke="white" stroke-width="2.5"/><path d="M72 85L90 104L132 60" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="svc-body">
+        <h3>NDAs &amp; Confidentiality Agreements</h3>
+        <span class="svc-learn">Find out more</span>
+      </div>
+    </a>
+
+    <a class="svc-card" href="#contact">
+      <div class="svc-img-slot">
+        <div class="svc-overlay"></div>
+        <svg viewBox="0 0 200 160" fill="none"><circle cx="100" cy="80" r="62" stroke="white" stroke-width="2.5"/><ellipse cx="100" cy="80" rx="28" ry="62" stroke="white" stroke-width="2"/><line x1="38" y1="80" x2="162" y2="80" stroke="white" stroke-width="2"/><line x1="43" y1="50" x2="157" y2="50" stroke="white" stroke-width="1" stroke-dasharray="4 3"/><line x1="43" y1="110" x2="157" y2="110" stroke="white" stroke-width="1" stroke-dasharray="4 3"/></svg>
+      </div>
+      <div class="svc-body">
+        <h3>International Jurisdiction &amp; Advisory</h3>
+        <span class="svc-learn">Find out more</span>
+      </div>
+    </a>
+
+    <a class="svc-card" href="#contact">
+      <div class="svc-img-slot">
+        <div class="svc-overlay"></div>
+        <svg viewBox="0 0 200 160" fill="none"><path d="M28 108C28 108 52 68 100 68C148 68 172 108 172 108" stroke="white" stroke-width="2.5"/><path d="M12 118H188V134H12Z" stroke="white" stroke-width="2"/><circle cx="100" cy="48" r="24" stroke="white" stroke-width="2.5"/><path d="M89 48L98 57L115 40" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="svc-body">
+        <h3>Marine Insurance Claims</h3>
+        <span class="svc-learn">Find out more</span>
+      </div>
+    </a>
+
+    <a class="svc-card" href="#contact">
+      <div class="svc-img-slot">
+        <div class="svc-overlay"></div>
+        <svg viewBox="0 0 200 160" fill="none"><rect x="28" y="54" width="144" height="82" rx="4" stroke="white" stroke-width="2.5"/><path d="M65 54V38C65 27 76 18 100 18C124 18 135 27 135 38V54" stroke="white" stroke-width="2.5"/><circle cx="100" cy="97" r="14" stroke="white" stroke-width="2.5"/><line x1="100" y1="111" x2="100" y2="120" stroke="white" stroke-width="2"/></svg>
+      </div>
+      <div class="svc-body">
+        <h3>Regulatory Compliance &amp; IMO</h3>
+        <span class="svc-learn">Find out more</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- AWARDS -->
+<div class="awards">
+  <p class="sec-tag">Recognition</p>
+  <h2 class="sec-h2">Awards &amp; <em>Client Feedback</em></h2>
+  <div class="sec-rule" style="background:var(--gold-lt);"></div>
+  <div class="awards-grid">
+    <div class="award-item">
+      <p class="award-src">Legal 500 EMEA</p>
+      <p class="award-q">The team is by far the best in the market — one of the most complete and experienced we have worked with.</p>
+    </div>
+    <div class="award-item">
+      <p class="award-src">Chambers &amp; Partners UK</p>
+      <p class="award-q">Quick to understand complexity and bring the required level of sophistication. I feel like their most important client at all times.</p>
+    </div>
+    <div class="award-item">
+      <p class="award-src">Legal 500 UK</p>
+      <p class="award-q">Outstanding service: rapid responses, deep market knowledge, and great authority in the legal issues involved.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- INSIGHTS -->
+<div class="insights" id="insights">
+  <div class="insights-hd">
+    <div>
+      <p class="sec-tag">Knowledge</p>
+      <h2 class="sec-h2">Latest <em>News &amp; Insights</em></h2>
+      <div class="sec-rule"></div>
+    </div>
+    <a class="view-all" href="#contact">View all insights →</a>
+  </div>
+  <div class="insights-grid">
+    <a class="ins-card" href="#contact">
+      <div class="ins-img"><svg viewBox="0 0 200 113" fill="none"><circle cx="100" cy="57" r="40" stroke="white" stroke-width="2"/><path d="M30 90C52 52 80 32 100 57C120 82 150 78 170 57" stroke="white" stroke-width="1.5" stroke-dasharray="4 3"/></svg></div>
+      <p class="ins-tag">Maritime, Trade &amp; Offshore</p>
+      <p class="ins-title">Voyage charterparty considerations for turbulent times in international trade routes</p>
+      <span class="ins-link">Find out more →</span>
+    </a>
+    <a class="ins-card" href="#contact">
+      <div class="ins-img"><svg viewBox="0 0 200 113" fill="none"><rect x="30" y="18" width="140" height="90" rx="3" stroke="white" stroke-width="2"/><line x1="30" y1="43" x2="170" y2="43" stroke="white" stroke-width="1"/><line x1="78" y1="18" x2="78" y2="108" stroke="white" stroke-width="1"/></svg></div>
+      <p class="ins-tag">Regulatory</p>
+      <p class="ins-title">Amendments to the Merchant Shipping Act: Key implications for shipowners and operators</p>
+      <span class="ins-link">Find out more →</span>
+    </a>
+    <a class="ins-card" href="#contact">
+      <div class="ins-img"><svg viewBox="0 0 200 113" fill="none"><path d="M20 88L60 53L90 68L130 34L180 62" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="34" r="5" fill="white"/></svg></div>
+      <p class="ins-tag">Marine Insurance</p>
+      <p class="ins-title">Strait of Hormuz update — heightened war risks and implications for hull &amp; cargo coverage</p>
+      <span class="ins-link">Find out more →</span>
+    </a>
+  </div>
+</div>
+
+<!-- SUBSCRIBE -->
+<div class="subscribe">
+  <h3>Get the latest updates from our Maritime, Trade &amp; Offshore team</h3>
+  <div class="sub-form">
+    <input type="email" placeholder="Your email address" id="subEmail"/>
+    <button type="button" id="subBtn">Subscribe</button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <div class="ci">
+    <p class="sec-tag">Get in Touch</p>
+    <h2 class="sec-h2">We'd welcome the <em>opportunity</em> to assist</h2>
+    <div class="sec-rule" style="margin-bottom:2rem;"></div>
+    <p>Whether you face an urgent maritime emergency, need expert contract counsel, or require robust confidentiality agreements, our team is ready to respond — 24 hours a day, across all major jurisdictions.</p>
+    <div class="ci-details">
+      <div><p class="ci-label">Email</p><p class="ci-val">enquiries@globalmaritimelegal.com</p></div>
+      <div><p class="ci-label">Emergency Line</p><p class="ci-val">+1 (800) 000-0000 · 24 / 7</p></div>
+      <div><p class="ci-label">Offices</p><p class="ci-val">London · Singapore · Dubai · New York · Athens</p></div>
+    </div>
+  </div>
+  <div class="cf">
+    <h3>Send an Enquiry</h3>
+    <div class="fg-row">
+      <div class="fg"><label>First Name</label><input type="text" placeholder="John"/></div>
+      <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+    </div>
+    <div class="fg"><label>Email Address</label><input type="email" placeholder="john@company.com"/></div>
+    <div class="fg"><label>Company / Organisation</label><input type="text" placeholder="Your company or vessel name"/></div>
+    <div class="fg">
+      <label>Matter Type</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Maritime Dispute Resolution</option>
+        <option>Contract Drafting &amp; Review</option>
+        <option>NDA / Confidentiality Agreement</option>
+        <option>Marine Insurance Claim</option>
+        <option>Regulatory Compliance</option>
+        <option>International Jurisdiction</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="fg"><label>Brief Description</label><textarea placeholder="Please briefly describe your legal matter or enquiry..."></textarea></div>
+    <button class="btn-sub" id="submitBtn">Submit Enquiry</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <p class="fb-name">Global Maritime Legal Solutions</p>
+      <p>Specialist maritime legal counsel for disputes, contracts, and compliance across international waters.</p>
+    </div>
+    <div class="fc">
+      <h5>Services</h5>
+      <a href="#services">Dispute Resolution</a>
+      <a href="#services">Contract Drafting</a>
+      <a href="#services">NDAs</a>
+      <a href="#services">Marine Insurance</a>
+      <a href="#services">Compliance</a>
+    </div>
+    <div class="fc">
+      <h5>Firm</h5>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Offices</a>
+    </div>
+    <div class="fc">
+      <h5>Legal</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Legal Notices</a>
+      <a href="#">Modern Slavery</a>
+    </div>
+  </div>
+  <div class="fb-btm">
+    <span>© Global Maritime Legal Solutions 2026. All rights reserved.</span>
+    <div class="fb-legal">
+      <a href="#">Terms + Conditions</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('submitBtn').addEventListener('click',function(){
+  this.textContent='Enquiry Sent ✓';this.style.background='#1a3a5c';
+  setTimeout(()=>{this.textContent='Submit Enquiry';this.style.background='';},3200);
+});
+document.getElementById('subBtn').addEventListener('click',function(){
+  const e=document.getElementById('subEmail');
+  if(e.value.includes('@')){this.textContent='Subscribed ✓';e.value='';setTimeout(()=>{this.textContent='Subscribe';},2800);}
+});
+</script>
+</body>
+</html>
